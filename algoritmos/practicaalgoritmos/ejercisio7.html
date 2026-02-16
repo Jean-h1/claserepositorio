@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Validación de acceso</title>
+</head>
+<body>
+
+<script>
+ 
+  let usuarioCorrecto = "ADMIN";
+
+  let claveCorrecta = "123456";
+
+  let accesoConcedido = false;
+  
+
+
+  while (!accesoConcedido) {
+    
+   
+    let usuario = prompt("Ingrese el usuario");
+    let contraseña = prompt("Ingrese la contraseña");
+
+   
+    if (usuario === usuarioCorrecto && contraseña === claveCorrecta) {
+      alert(" Acceso concedido");
+      accesoConcedido = true; 
+    } else {
+    
+      if (usuario !== usuarioCorrecto && contraseña !== claveCorrecta)
+       {
+        alert(" Usuario y contraseña incorrectos");
+      } else if (usuario !== usuarioCorrecto) {
+        alert(" Usuario incorrecto");
+      } else if (contraseña !== claveCorrecta) {
+        alert(" Contraseña incorrecta");
+      }
+    }
+  }
+</script>
+
+</body>
+</html>

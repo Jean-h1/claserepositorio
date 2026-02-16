@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ember Meats — Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --text: #f2f2f2;
+      --accent: #e63946;
+      --muted: #bbb;
+      --card-bg: #1e1e1e;
+      --radius: 12px;
+      --shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    .nav {
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: .5px; }
+    .menu a { margin: 0 12px; font-weight: 500; transition: color .2s; }
+    .menu a:hover { color: var(--accent); }
+    .profile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      transition: transform .2s;
+    }
+    .profile-icon:hover { transform: scale(1.1); }
+
+    /* Hero */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1604908177309-9b9a3f0a69a8?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+    }
+    .hero-content {
+      position: relative;
+      color: #fff;
+      max-width: 600px;
+      padding: 20px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+    .btn-cta {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+    }
+    .btn-cta:hover { background: #db2e3c; }
+
+    /* Catalog */
+    .catalog {
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .catalog h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow);
+    }
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .product-body { padding: 15px; text-align: left; }
+    .product-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 6px; }
+    .product-price { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+
+    /* About */
+    .about {
+      display: flex;
+      align-items: center;
+      padding: 60px 40px;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .about-text { flex: 1; min-width: 280px; }
+    .about-text h2 { font-size: 2rem; margin-bottom: 1rem; }
+    .about-text p { line-height: 1.6; color: var(--muted); }
+    .about-img { flex: 1; min-width: 280px; }
+    .about-img img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Testimonials */
+    .testimonials {
+      padding: 60px 40px;
+      text-align: center;
+      background: #1a1a1a;
+    }
+    .testimonial-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin: 15px;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+    .testimonial-author {
+      margin-top: 10px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Contact */
+    .contact {
+      padding: 60px 40px;
+    }
+    .contact h2 { text-align: center; margin-bottom: 2rem; }
+    .form-control, .btn {
+      border-radius: var(--radius);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="nav">
+    <div class="logo">EMBER <span style="color: var(--accent)">MEATS</span></div>
+    <div class="menu">
+      <a href="#catalog">Catálogo</a>
+      <a href="#about">About Us</a>
+      <a href="#testimonials">Testimonios</a>
+      <a href="#contact">Contacto</a>
+    </div>
+    <a href="dash.html">
+      <img src="https://i.pravatar.cc/80?img=12" alt="Admin" class="profile-icon"/>
+    </a>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Bienvenido a Ember Meats</h1>
+      <p>Descubre nuestra selección premium de carnes, ahumadas artesanalmente con pasión y sabor.</p>
+      <button class="btn-cta" onclick="location.href='#catalog'">Ver catálogo</button>
+    </div>
+  </header>
+
+  <!-- Catalog Section -->
+  <section id="catalog" class="catalog">
+    <h2>Catálogo</h2>
+    <div id="product-list" class="row row-cols-1 row-cols-md-3 g-4">
+      <!-- Los productos se cargan dinámicamente -->
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about" class="about">
+    <div class="about-text">
+      <h2>About Us</h2>
+      <p>
+        Ember Meats nace de la pasión por la carne y el fuego. Nos dedicamos a seleccionar los mejores cortes y cocinarlos lentamente sobre carbón vegetal.
+        Cada pieza es preparada con técnicas tradicionales y un toque moderno, garantizando sabores intensos, texturas jugosas y momentos inolvidables.
+      </p>
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1600891964732-74e6e1b6bf6c?auto=format&fit=crop&w=800&q=70" alt="Nuestro proceso"/>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="testimonials">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          "Las mejores costillas que he probado en mi vida. ¡Simplemente deliciosas!"
+          <div class="testimonial-author">— Juan P.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          "El chorizo artesanal es espectacular, calidad insuperable."
+          <div class="testimonial-author">— María G.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          "Siempre frescos y entregados a tiempo. Ember Meats nunca decepciona."
+          <div class="testimonial-author">— Carlos R.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contáctanos</h2>
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <form>
+          <div class="mb-3">
+            <input type="text" class="form-control" placeholder="Nombre" required>
+          </div>
+          <div class="mb-3">
+            <input type="email" class="form-control" placeholder="Correo electrónico" required>
+          </div>
+          <div class="mb-3">
+            <textarea class="form-control" rows="4" placeholder="Mensaje"></textarea>
+          </div>
+          <button type="submit" class="btn btn-danger w-100">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    © 2025 Ember Meats — Hecho con pasión y fuego.
+  </footer>
+
+  <!-- Script para cargar productos -->
+  <script>
+    // Productos por defecto
+    const defaultProducts = [
+      { title: "Costillas BBQ", price: 28, img: "https://images.unsplash.com/photo-1604908177309-9b9a3f0a69a8?auto=format&fit=crop&w=800&q=70" },
+      { title: "Chorizo Artesanal", price: 15, img: "https://images.unsplash.com/photo-1589308078055-3921a8a1b0b8?auto=format&fit=crop&w=800&q=70" },
+      { title: "Tabla Mixta", price: 45, img: "https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=800&q=70" }
+    ];
+
+    // Guardar por defecto si no hay nada en localStorage
+    if (!localStorage.getItem("products")) {
+      localStorage.setItem("products", JSON.stringify(defaultProducts));
+    }
+
+    function loadProducts() {
+      const products = JSON.parse(localStorage.getItem("products")) || [];
+      const container = document.getElementById("product-list");
+      container.innerHTML = "";
+
+      products.forEach(p => {
+        container.innerHTML += `
+          <div class="col">
+            <div class="product-card">
+              <img src="${p.img}" alt="${p.title}">
+              <div class="product-body">
+                <div class="product-title">${p.title}</div>
+                <div class="product-price">$${p.price}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", loadProducts);
+  </script>
+</body>
+</html>

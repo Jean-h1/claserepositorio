@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+       <button id="btnLanzar" onclick="Lanzarmoneda()">Lanzarmoneda</button>
+    <div id="resultado"></div>
+<script>
+    
+
+
+    let cont1 = 0;
+    let contPuntos = 0;
+    let resultadoHTML = '';
+
+    function lanzarMoneda() {
+      if (contPuntos < 5) {
+        let num = Math.floor(Math.random() * 2);
+        if (num == 1) {
+          contPuntos++;
+          resultadoHTML += '<img src="https://www.banrep.gov.co/es/billetes-monedas/moneda-1000">';
+        } else {
+          resultadoHTML += '<img src="https://www.banrep.gov.co/es/billetes-monedas/moneda-1000">';
+        }
+        cont1++;
+        document.getElementById('resultado').innerHTML = resultadoHTML;
+
+        if (contPuntos == 5) {
+          document.getElementById('resultado').innerHTML += `<p>Salieron 5 caras en ${cont1} intentos</p>`;
+          document.getElementById('btnLanzar').disabled = true;
+        }
+      }
+    }
+  </script>
+</body>
+</html>

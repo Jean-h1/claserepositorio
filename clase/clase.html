@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ <style>
+    .get {
+        background-color: rgb(189, 150, 99);
+        padding: 6px;
+        border: 3px solid red; 
+    }
+
+   
+ </style>
+</head>
+<body>
+    <label for="di">Digite su nombre</label>
+
+    <input type="text" id="di">
+
+    <button type="button" onclick="holdel()">Agregar estilos</button>
+    <button type="button" onclick="obtener()">Aplicar clase</button>
+ <button type="button" onclick="agregarElemento()">Agregar elemento</button>
+ <button type="button" onclick="obtener()">eliminar</button>
+
+    <script>
+        function holdel(){
+            let captura = document.querySelector('input');
+            
+            captura.setAttribute('placeholder', 'Digite su nombre');
+            captura.style.border = '3px outset red';
+            captura.style.margin = '6px';
+            captura.style.padding = '6px';
+            
+            console.log("Se aplicaron estilos al input:", captura);
+
+          
+     
+        }
+
+        function obtener(){
+            let captura = document.querySelector('input');
+            let valor = captura.value; 
+
+            console.log("El valor ingresado es:", valor);
+            alert("Ingresaste: " + valor);
+
+            captura.classList.add("get");
+
+         
+        }
+
+        function agregarElemento() {
+            let newDiv = document.createElement('div')
+            newDiv.innerHTML = 'Soy un nuevo elemento'
+            document.body.appendChild(newDiv)
+        }
+        function aliminar(){
+            let elminar= document.querySelector ('div')
+            eliminar.remove()
+        }
+    </script>
+</body>
+</html>

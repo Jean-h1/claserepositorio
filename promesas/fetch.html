@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+.card {
+    background-color: rgb(148, 177, 144);
+    width: 170px;
+    height: auto;
+    border-bottom: 3px solid seagreen;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.img {
+    width: 100px;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+.card h3 {
+    font-size: 10px;
+    text-align: center;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: black;
+}
+</style>
+</head>
+
+<body>
+    <h3>Esto es un bolso</h3>
+
+    <div id="imagen"></div>
+
+    <script>
+        let espacio = document.getElementById('imagen');
+
+        fetch('https://fakestoreapi.com/products/1')
+            .then(response => response.json())
+            .then(function data(data) { 
+
+                // Crear la tarjeta
+                let card = document.createElement('div');
+                card.classList.add("card");
+
+                // Imagen
+                let img = document.createElement('img');
+                img.src = data.image;
+                img.classList.add("img");
+                card.appendChild(img);
+
+                // Título
+                let title = document.createElement("h3");
+                title.textContent = data.title;
+                card.appendChild(title);
+
+                // Agregar tarjeta al DOM
+                espacio.appendChild(card);
+            })
+            .catch(error => console.error('Error:', error));
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+    <style>
+        form {
+            background-color: rgb(92, 226, 43);
+            text-align: center;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 20px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+            border: 2px solid white;
+            width: 25rem;
+        }
+
+        label {
+            border: 2px solid black;
+            padding: 5px;
+            border-radius: 5px;
+            background-color: white;
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+        }
+
+        input:focus {
+            border: 2px solid rgb(19, 19, 17);
+            background-color: #f0f8ff;
+        }
+
+        button {
+            background-color: white;
+            color: rgb(43, 89, 226);
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: rgb(255, 0, 21);
+            color: black;
+        }
+
+        #imprimir {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid black;
+            display: none;
+            background-color: white;
+            border-radius: 5px;
+            text-align: center;
+        
+        }
+        .container{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        body{
+            background: #5c514f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+<form action="" method="get">
+    <div>
+        <label for="doc">Digite su documento</label>
+
+        <input type="number" id="doc">
+
+    </div>
+
+    <div>
+        <label for="nom">Digite su nombre</label>
+
+        <input type="text" id="nom">
+
+    </div>
+
+    <div>
+        <button type="button" onclick="capturaid()">Captura ID</button>
+
+        <button type="button" onclick="capturaTag()">Captura Tag</button>
+
+        <button type="button" onclick="capturaClass()"> Captura class</button>
+    
+
+        <button type="reset">Cancelar</button>
+       
+
+    </div>
+    <div>
+         
+        <button type="button" onclick="aumentar()">+</button>
+         
+        <button type="button" >-</button>
+    </div>
+</form>
+</div>
+<div id="imprimir"></div>
+
+<script>
+    function capturaid() {
+        let num = document.getElementById("doc").value;
+        let nombre = document.getElementById("nom").value;
+
+        document.getElementById('imprimir').style.display = 'block';
+        document.getElementById('imprimir').innerHTML =
+            `Su documento es: ${num}<br>Su nombre es: ${nombre}`;
+    }
+
+    function capturaTag() {
+        let tag = document.getElementsByTagName('label');
+
+        for (let i = 0; i < tag.length; i++) {
+            tag[i].style.background = 'lightblue';
+            tag[i].style.borderRadius = '5px';
+            tag[i].style.margin = '5px';
+        }
+
+        let bot = document.getElementsByTagName('button');
+        for (let i = 0; i < bot.length; i++) {
+            bot[i].style.backgroundColor = 'white';
+            bot[i].style.border = '1px solid #007b1';
+            bot[i].style.color = '#F54927';
+        }
+    }
+    function capturaClass(){
+        let cap= document.getElementsByClassName('form')
+        for(let i = o; i<cap.length;i++){
+            cap[i].style.background= 'silver'
+        }
+    }
+    function aumentar(){
+        let size = document.getElementsByTagName('label', 'h2')
+
+        for (let i = 0; i< size.length;i++){
+
+            let tam = size [i].getBoundingClientRect()
+
+            let letra = tam.height
+
+            size[i].style.fontSize = `${letra+1} px`;
+        }
+    }
+</script>
+
+</body>
+</html>
+
+
+    

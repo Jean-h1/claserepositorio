@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="practica.js" defer></script>
+</head>
+
+
+    
+
+<style>
+
+.contenedor{
+    background-color: aquamarine;
+    margin: 10px;
+    padding: 10px 20px;
+
+    height: auto;
+    
+
+    text-align: center;
+
+button {
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #393b3c;
+  color: rgb(148, 133, 133);
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #6baad4;
+}
+
+
+}
+    
+</style>
+<body>
+    
+    <h1>Intento número 1</h1>
+
+    <div class="contenedor">
+    
+    <form id="intento_formulario_numero_1">
+
+        <input type="text" id="nombre" placeholder="Nombre del producto" required>
+
+        <input type="number" id="precio" placeholder="Precio" required>
+
+        <input type="text" id="descripcion" placeholder="Descripción" required>
+
+        <input type="url" id="url_imagen" placeholder="URL" required>
+
+        <button type="button" onclick="crearTarjeta()">Agregar Producto</button>
+
+    </form>
+    </div>
+
+   
+    <div id="contenedor-tarjeta"></div>
+
+    <script>
+    function crearTarjeta() {
+        //  Tomar los valores del formulario
+        let producto = document.getElementById('nombre').value;
+
+        let precio = document.getElementById('precio').value;
+
+        let descripcion = document.getElementById('descripcion').value;
+
+        let url = document.getElementById('url_imagen').value;
+
+        //  Crear los elementos de la tarjeta
+        let producto1 = document.createElement('div');
+
+        let nombre2 = document.createElement('h2');
+
+        let descripcion2 = document.createElement('p');
+
+        let precio2 = document.createElement('p');
+
+        let imagen = document.createElement('img');
+
+        // 3️ Asignar contenido y atributos
+        nombre2.textContent = producto;
+
+        descripcion2.textContent = descripcion;
+
+        precio2.textContent = "Precio: $" + precio;
+
+        imagen.setAttribute("src", url);
+
+        imagen.setAttribute("alt", producto);
+
+        //  Ensamblar la tarjeta
+        producto1.appendChild(nombre2);
+
+        producto1.appendChild(descripcion2);
+
+        producto1.appendChild(precio2);
+
+        producto1.appendChild(imagen);
+
+        let contenedor = document.getElementById('contenedor-tarjeta');
+        
+        contenedor.appendChild(producto1);
+
+        
+        document.getElementById('intento_formulario_numero_1').reset();
+    }
+    </script>
+
+</body>
+</html>

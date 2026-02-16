@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>Agregar a la lista</h1>
+
+  <form action="" method="post">
+    <input type="text" id="elemento" placeholder="Digite el formulario">
+    <button type="button" onclick="agregar()">Agregar</button>
+    <button type="button" onclick="eliminar()">Eliminar</button>
+  </form>
+
+  <ul id="colocar"></ul>
+
+  <script>
+    function agregar() {
+      let ele = document.getElementById('elemento').value;
+
+      if (ele.trim() === "") return; 
+
+      const create = document.createElement('li');
+      create.textContent = ele;
+
+      let space = document.getElementById('colocar');
+      space.appendChild(create);
+
+      document.getElementById('elemento').value = ""; 
+    }
+
+    function eliminar() {
+      let lista = document.getElementById('colocar');
+      if (lista.lastChild) {
+        lista.removeChild(lista.lastChild);
+      }
+    }
+  </script>
+</body>
+</html>

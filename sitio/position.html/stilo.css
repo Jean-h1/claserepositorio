@@ -1,0 +1,33 @@
+
+body {
+    background-color: rgb(201, 161, 201);
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+.letraj {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fila {
+    display: flex;
+    gap: 4px;
+}
+
+.cuadro {
+    width: 30px;
+    height: 30px;
+    display: inline-block;
+}
+
+.negro {
+    background-color: black;
+}
+
+.rojo {
+    background-color: red;
+}
+

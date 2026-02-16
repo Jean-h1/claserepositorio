@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Banco</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ======= Barra lateral ======= */
+    nav {
+      background-color: #003366;
+      color: white;
+      width: 220px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      transition: transform 0.3s ease;
+    }
+
+    nav.hidden {
+      transform: translateX(-100%);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      text-align: center;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: white;
+      padding: 12px;
+      transition: background-color 0.3s, color 0.3s;
+      border-radius: 5px;
+      margin: 3px 10px;
+      cursor: pointer;
+      display: block;
+    }
+
+    .menu a:hover {
+      background-color: #00aaff;
+      color: #003366;
+    }
+
+    .hamburger {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      background-color: #003366;
+      color: white;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      border-radius: 5px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s;
+      z-index: 100;
+    }
+
+    .hamburger:hover {
+      background-color: #0056b3;
+    }
+
+ 
+    #contenedor {
+      margin: auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      padding: 30px;
+      text-align: center;
+      width: 400px;
+    }
+
+    h2 {
+      color: #003366;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #f0f0f0;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="hamburger" id="toggleMenu">☰</button>
+
+
+  <nav id="sidebar">
+    <div class="logo">🏦 <span>Mi Banco</span></div>
+    <div class="menu">
+      <a id="crear">Registrar Cliente</a>
+      <a id="consignar">Consignar</a>
+      <a id="retirar">Retirar</a>
+      <a id="consultar">Consultar</a>
+    </div>
+  </nav>
+
+  <div id="contenedor">
+    <h2>Gestión de Cliente</h2>
+    <table id="tabla">
+      <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Saldo</th>
+      </tr>
+    </table>
+
+    <button id="limpiar">Limpiar Tabla</button>
+  </div>
+
+  <script>
+  
+    const toggleBtn = document.getElementById("toggleMenu");
+    const sidebar = document.getElementById("sidebar");
+
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("hidden");
+    });
+
+    class Cliente {
+      constructor(nombre, apellido, saldo = 0) {
+        this.nombre = nombre;
+        this.apellido = apellido;
+        this.saldo = saldo;
+      }
+
+      consignar(valor) {
+        this.saldo += valor;
+      }
+
+      retirar(valor) {
+        if (valor > this.saldo) {
+          alert("Fondos insuficientes");
+          return;
+        }
+        this.saldo -= valor;
+      }
+
+      consultarSaldo() {
+        return this.saldo;
+      }
+    }
+
+    const botonCrear = document.getElementById("crear");
+    const botonConsignar = document.getElementById("consignar");
+    const botonRetirar = document.getElementById("retirar");
+    const botonConsultar = document.getElementById("consultar");
+    const botonLimpiar = document.getElementById("limpiar");
+    const tabla = document.getElementById("tabla");
+
+    let cliente = null;
+
+  
+    function actualizarTabla() {
+      if (cliente) {
+        tabla.innerHTML = `
+          <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Saldo</th>
+          </tr>
+          <tr>
+            <td>${cliente.nombre}</td>
+            <td>${cliente.apellido}</td>
+            <td>$${cliente.saldo.toFixed(2)}</td>
+          </tr>
+        `;
+      }
+    }
+
+    botonCrear.addEventListener("click", () => {
+      const nombre = prompt("Ingrese el nombre del cliente:");
+      const apellido = prompt("Ingrese el apellido del cliente:");
+      const saldoInicial = parseFloat(prompt("Ingrese el saldo inicial:")) || 0;
+
+      cliente = new Cliente(nombre, apellido, saldoInicial);
+      actualizarTabla();
+    });
+
+    botonConsignar.addEventListener("click", () => {
+      if (!cliente) return alert("Primero registre un cliente.");
+      const valor = parseFloat(prompt("Ingrese el valor a consignar:"));
+      if (!isNaN(valor)) {
+        cliente.consignar(valor);
+        actualizarTabla();
+      }
+    });
+
+    botonRetirar.addEventListener("click", () => {
+      if (!cliente) return alert("Primero registre un cliente.");
+      const valor = parseFloat(prompt("Ingrese el valor a retirar:"));
+      if (!isNaN(valor)) {
+        cliente.retirar(valor);
+        actualizarTabla();
+      }
+    });
+
+    botonConsultar.addEventListener("click", () => {
+      if (!cliente) return alert("Primero registre un cliente.");
+      alert(`El saldo actual es: $${cliente.consultarSaldo().toFixed(2)}`);
+    });
+
+    botonLimpiar.addEventListener("click", () => {
+      tabla.innerHTML = `
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Saldo</th>
+        </tr>
+      `;
+      cliente = null;
+    });
+  </script>
+
+</body>
+</html>

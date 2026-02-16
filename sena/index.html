@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularios en columna</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#eef1f5;
+            margin:0;
+            padding:40px;
+            display:flex;
+            justify-content:center;
+        }
+
+        .container {
+            width: 380px;
+        }
+
+        .card {
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom:25px;
+        }
+
+        h2 {
+            margin-top:0;
+            margin-bottom:20px;
+            text-align:center;
+            color:#333;
+        }
+
+        label {
+            display:block;
+            text-align:left;
+            margin-bottom:6px;
+            font-weight:600;
+        }
+
+        input {
+            width:100%;
+            padding:10px;
+            border-radius:8px;
+            border:1px solid #ccc;
+            margin-bottom:15px;
+        }
+
+        button {
+            width:100%;
+            padding:12px;
+            border:none;
+            background:#43a047;
+            color:white;
+            font-weight:bold;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:15px;
+        }
+
+        button:hover {
+            background:#388e3c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ESTUDIANTE -->
+        <div class="card">
+            <h2>Registrar Estudiante</h2>
+            <form action="procesar_estudiante.php" method="POST">
+                <label>Nombre:</label>
+                <input type="text" name="est_nombre" required>
+
+                <label>ID:</label>
+                <input type="number" name="est_id" required>
+
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+
+        <!-- PROFESOR -->
+        <div class="card">
+            <h2>Registrar Profesor</h2>
+            <form action="procesar_profesor.php" method="POST">
+                <label>Nombre del Profesor:</label>
+                <input type="text" name="prof_nombre" required>
+
+                <label>Especialidad:</label>
+                <input type="text" name="prof_especialidad" required>
+
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+
+        <!-- AULA -->
+        <div class="card">
+            <h2>Registrar Aula</h2>
+            <form action="procesar_aula.php" method="POST">
+                <label>Número de Aula:</label>
+                <input type="text" name="aula_nombre" required>
+
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>

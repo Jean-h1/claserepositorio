@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+         let inventario={};
+        function iniciarInventario(){
+            let continuar= true;
+            while (continuar){
+                let nombre = prompt("😐 ingresa el nombre del producto");
+                let cantidad = parseInt(prompt(`Ingresa una cantidad de ${nombre}: `));
+                
+                if (!isNaN(cantidad)){
+                    if(inventario [nombre]){
+                        inventario [nombre] += cantidad;
+                    } else{
+                        inventario[nombre]= cantidad;
+                    }
+                    alert(`producto agregado: ${nombre} (${cantidad} unidades)`);
+
+                } else{
+                    alert("Cantidad invalidad. Intenta de nuevo");
+                }
+                continuar= confirm("¿Deseas intentar de nuevo?");
+            }
+            mostrarInventario();
+        }
+        
+        function mostrarInventario(){
+            let mensaje = "inventario final:\n";
+            for(let producto in inventario){
+                mensaje+= `- ${producto}: ${inventario[producto]} unidadees\n`;
+            }
+            alert(mensaje);
+        }
+        iniciarInventario();
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tareas Mejorada</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .Lista {
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+      width: 350px;
+    }
+
+    input {
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      width: 65%;
+    }
+
+    #AgregarT, #Vaciar {
+      margin-top: 10px;
+      background-color: limegreen;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      color: white;
+      padding: 10px;
+      transition: 0.3s;
+    }
+
+    #AgregarT:hover {
+      background-color: green;
+    }
+
+    #Vaciar {
+      background-color: crimson;
+      margin-left: 10px;
+    }
+
+    #Vaciar:hover {
+      background-color: darkred;
+    }
+
+    .completado {
+      text-decoration: line-through;
+      color: lightgray;
+      opacity: 0.7;
+    }
+
+    .listaTareas {
+      margin-top: 1.5rem;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .listaTareas ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .listaTareas li {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center; 
+      text-align: left; 
+      gap: 10px; 
+      margin: 5px 0;
+      padding: 10px;
+      border: 1px solid white;
+      border-radius: 8px;
+      animation: fadeIn 0.4s ease-in;
+    }
+
+    button {
+      cursor: pointer;
+      padding: 5px 8px;
+    }
+
+    .btnEliminar {
+      background-color: crimson;
+      color: white;
+      border: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .btnEliminar:hover {
+      background-color: darkred;
+    }
+
+    .btnCompletado {
+      background-color: limegreen;
+      color: white;
+      border: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .btnCompletado:hover {
+      background-color: green;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="Lista">
+      <h2>✅ Lista de Tareas</h2> 
+      <input type="text" id="nuevaTarea" placeholder="Escribe una tarea"> 
+      <div>
+        <button id="AgregarT" onclick="agregarTarea()">Agregar</button> 
+        <button id="Vaciar" onclick="vaciarLista()">Vaciar</button>
+      </div>
+      <div class="listaTareas">
+        <ul></ul> 
+      </div>
+    </div>
+  </div> 
+
+  <script>
+    const inputTarea = document.getElementById('nuevaTarea');
+    const listaTareas = document.querySelector('.listaTareas ul');
+
+    function agregarTarea() {
+      const tarea = inputTarea.value.trim();
+
+      if (!tarea) {
+        alert('Debe ingresar una tarea');
+        return;
+      }
+
+      const nuevaTarea = document.createElement('li');
+      nuevaTarea.textContent = tarea;
+
+      const btnCompletado = document.createElement('button');
+      btnCompletado.textContent = '✔';
+      btnCompletado.classList.add('btnCompletado');
+      btnCompletado.onclick = function() {
+        nuevaTarea.classList.toggle('completado');
+      };
+
+      const btnEliminar = document.createElement('button');
+      btnEliminar.textContent = '✖';
+      btnEliminar.classList.add('btnEliminar');
+      btnEliminar.onclick = function() {
+        nuevaTarea.style.animation = "fadeOut 0.4s ease-out forwards";
+        setTimeout(() => listaTareas.removeChild(nuevaTarea), 400);
+      };
+
+      nuevaTarea.appendChild(btnCompletado);
+      nuevaTarea.appendChild(btnEliminar);
+      listaTareas.appendChild(nuevaTarea);
+
+      inputTarea.value = '';
+    }
+
+    function vaciarLista() {
+      listaTareas.innerHTML = '';
+    }
+
+    // Agregar con Enter
+    inputTarea.addEventListener('keypress', function(event) {
+      if (event.key === "Enter") {
+        agregarTarea();
+      }
+    });
+  </script>
+</body>
+</html>

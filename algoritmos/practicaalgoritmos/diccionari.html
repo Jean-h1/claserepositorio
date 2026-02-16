@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+
+        <script>
+            let diccionario={
+                
+            caja:'box',
+            fondo:'background',
+            sombra:'shadow',
+            altura:'heigth',
+            cuerpo:'body',
+            ancabezado:'header',
+            margen:'margin',
+            }
+            let buscar=prompt('Ingrese la palabra')
+            document.writeln("<div>")
+            
+          
+          //recorrer un objeto
+          let clave=Object.keys(diccionario)
+          let cont=0;
+                for(const key in diccionario){
+                    if (key==buscar){
+                        document.writeln(diccionario[key])
+                        cont=1;
+                    }
+                  }
+
+        </script>
+                
+</body>
+</html>

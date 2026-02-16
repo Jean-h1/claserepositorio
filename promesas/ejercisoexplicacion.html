@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo Promesa</title>
+</head>
+<body>
+  <h2>Ejemplo de Promesa</h2>
+  <button onclick="descargarDatos()">Descargar datos</button>
+  <p id="resultado"></p>
+
+  <script>
+    function descargarDatos() {
+      document.getElementById("resultado").textContent = "Descargando datos...";
+
+      new Promise((resolve, reject) => {
+        setTimeout(() => {
+          const exito = true; 
+
+          if (exito) {
+            resolve("Datos descargados correctamente");
+          } else {
+            reject("Error al descargar los datos");
+          }
+        }, 2000);
+      })
+      .then((mensaje) => {
+        document.getElementById("resultado").textContent = mensaje;
+      })
+      .catch((error) => {
+        document.getElementById("resultado").textContent = error;
+      })
+      .finally(() => {
+        console.log("Proceso terminado");
+      });
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,36 @@
+nav{
+    background-color: rgb(203, 182, 155);
+
+        text-align: center;
+        text-decoration: solid;
+
+   
+}
+body{ 
+    margin: 0;
+
+    padding: 1em;
+
+    font-size: 20px;
+}
+
+nav a{
+    text-decoration: none;
+    color:black
+}
+
+h1{
+    text-align: center;
+}
+section{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+}
+.img{
+    width: 100%;
+}
+form{
+    padding: 10px;
+}
+

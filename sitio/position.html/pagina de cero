@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding:0;
+        margin:0;
+        background-color: rgb(56, 200, 198);
+    
+        }
+       
+    
+        nav{
+            background-color: #ad92ba;
+            padding: 10px;
+            text-align:center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+        }
+       a{
+        color: #733c64;
+        padding:10px;
+        margin: 10px;
+        text-decoration: none;
+        font-size: 20px;
+       }
+
+       h1{
+        font-family: monospace;
+        text-align: center;
+        text-shadow: red 6px 5px 4px;
+
+       }
+
+       section{
+        background-color: #ad92ba;
+padding: 16px;
+text-align: center;
+
+
+       }
+       img{
+        border-radius: 10px;
+        box-shadow:6px 5px 4px black ;
+       }
+
+       table {
+        border: 10px black solid;
+        margin:auto;
+       }
+
+
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="">inicio</a>
+        <a href="">Servicio</a>
+        <a href="">productos</a>
+    </nav>
+    <div>
+        <h1>el chavo store</h1>
+    </div>
+    <p>hola</p>
+    <section>
+        <img src="kira 2.png" height="600px">
+        
+    </section>
+
+
+    <div>
+        <h1>KIRA</h1>
+    </div>
+    <p>hola</p>
+    <section>
+      <table>
+        <tr>
+            <td><img src="L.jpeg"></td>
+            <td><img src="leight.jpeg"></td>
+            <td><img src="melo.jpeg"></td>
+        </tr>
+      </table>
+        
+    </section>
+    
+
+
+    <section>
+        <h1>
+            <iframe width=651" height="380" src="https://www.youtube.com/embed/A-fKwj-xRyA" title="Cold *CLIPPING* Pros for 9 Minutes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            
+        </h1>
+    </section>
+
+    <div>
+        <div>
+            <h1>
+                archivo pdf
+            </h1>
+        </div>
+        <section>
+            <iframe width="300px" src="infogradia de metodologias.pdf" frameborder="0"></iframe>
+            
+        </section>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light Bulb Toggle</title>
+<style>
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+background-color: #111;
+transition: background-color 0.3s ease;
+}
+.toggle-scene {
+width: 200px;
+height: px;
+cursor: pointer;
+}
+.toggle-scene__cord {
+stroke: #ccc;
+stroke-width: 2;
+}
+.bulb {
+fill: #555;
+transition: fill 0.3s ease;
+}
+.bulb-light {
+opacity: 0;
+fill: #fff8c6;
+filter: blur(20px);
+transition: opacity 0.3s ease;
+}
+body.light-on {
+background-color: #eee;
+}
+body.light-on .bulb {
+fill: #fff176;
+}
+body.light-on .bulb-light {
+opacity: 0.7;
+}
+</style>
+</head>
+<body>
+<div class="toggle-scene" id="lightSwitch">
+<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+<!-- Cord -->
+<line class="toggle-scene__cord" x1="100" y1="0" x2="100" y2="130" />
+<!-- Bulb base -->
+<rect x="85" y="130" width="30" height="20" rx="5" fill="#aaa" />
+<!-- Bulb glass -->
+<circle class="bulb" cx="100" cy="170" r="30" />
+<!-- Light glow -->
+<circle class="bulb-light" cx="100" cy="170" r="45" />
+</svg>
+</div>
+<script>
+document.getElementById('lightSwitch').addEventListener('click', () => {
+document.body.classList.toggle('light-on');
+});
+</script>
+</body>
+</html>

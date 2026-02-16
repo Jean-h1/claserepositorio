@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <h1>Captura</h1>
+
+<form action="">
+
+  <input type="text" id="nom">
+
+  <button type="button" onclick="cambiar()">Cambiar</button>
+
+</form>
+
+
+<div id="contenedor"></div>
+
+<script>
+
+  const input = document.getElementById('nom'); 
+
+  const contenedor = document.getElementById('contenedor'); 
+
+  input.setAttribute('placeholder', 'nombre'); 
+
+  function cambiar() {
+
+    let valor = input.value; 
+
+    if (valor === "") {
+
+      alert("Falta digitar aquí");
+      
+    } else {
+      contenedor.appendChild = valor; 
+    }
+  }
+</script>
+
+</body>
+</html>

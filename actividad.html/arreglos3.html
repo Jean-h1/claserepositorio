@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contar elementos repetidos</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+      background-color: rgba(0, 0, 0, 0.65);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+    }
+
+    input, button {
+      height: 2rem;
+      padding: 5px;
+      text-align: center;
+      border: none;
+      border-radius: 8px;
+    }
+
+    input {
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      background-color: #ff9800;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #e68900;
+    }
+
+    #arreglo, #Resultado {
+      font-size: 1rem;
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form>
+      <h2>Contar elementos repetidos en un array</h2>
+
+      <input id="NumeroIngresado" type="number" placeholder="Ingrese un número">
+      <button type="button" onclick="Agregar()">Agregar número</button>
+
+      <label for="FindNum">Número a buscar:</label>
+      <input type="number" placeholder="Ingrese un número" id="FindNum">
+      <button type="button" onclick="BuscarNum()">Buscar repeticiones</button>
+
+      <button type="button" onclick="MostrarTodos()">Ver repeticiones de todos</button>
+
+      <div id="arreglo">Array: []</div>
+      <div id="Resultado"></div>
+    </form>
+  </div>
+
+  <script>
+    let Numeros = [];
+
+    function Agregar() {
+      let input = document.getElementById('NumeroIngresado');
+      let valor = Number(input.value);
+
+      if (input.value === "") {
+        alert("Ingrese un número válido");
+        return;
+      }
+
+      Numeros.push(valor);
+      document.getElementById('arreglo').innerHTML = "Array: [" + Numeros.join(", ") + "]";
+      input.value = "";
+    }
+
+    function BuscarNum() {
+      let input = document.getElementById('FindNum');
+      let valor = Number(input.value);
+
+      if (input.value === "") {
+        alert("Ingrese un número válido para buscar");
+        return;
+      }
+
+      let repeat = Numeros.filter(num => num === valor).length;
+
+      if (repeat === 0) {
+        document.getElementById('Resultado').innerHTML = 
+          `El número ${valor} no se encuentra en el array.`;
+      } else {
+        document.getElementById('Resultado').innerHTML = 
+          `El número ${valor} se repite ${repeat} vez/veces.`;
+      }
+
+      input.value = "";
+    }
+
+    function MostrarTodos() {
+      if (Numeros.length === 0) {
+        document.getElementById('Resultado').innerHTML = "El array está vacío.";
+        return;
+      }
+
+      let conteo = {};
+      Numeros.forEach(num => {
+        conteo[num] = (conteo[num] || 0) + 1;
+      });
+
+      let resultado = "Repeticiones:<br>";
+      for (let num in conteo) {
+        resultado += `Número ${num}: ${conteo[num]} vez/veces<br>`;
+      }
+
+      document.getElementById('Resultado').innerHTML = resultado;
+    }
+  </script>
+</body>
+</html>

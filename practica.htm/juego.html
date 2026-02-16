@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego</title>
+    <link rel="stylesheet" href="juego.css">
+</head>
+<body>
+
+<h1>Piedra, Papel o Tijera</h1>
+
+<!-- Botones para jugar -->
+<button onclick="jugar('piedra')">Piedra</button>
+<button onclick="jugar('papel')">Papel</button>
+<button onclick="jugar('tijera')">Tijera</button>
+
+<!-- Imagen de lo que el jugador elige -->
+<h3>Tu elección:</h3>
+<img id="imagen" src="" alt="Tu elección" width="100">
+
+<!-- Imagen del resultado (ganaste o perdiste) -->
+<h3>Resultado:</h3>
+<img id="imagenResultado" src="" alt="Resultado" width="250">
+
+<!-- Texto con el resultado del juego -->
+<div id="resultado" style="font-size: 18px; font-weight: bold;"></div>
+
+<!-- Script del juego -->
+<script src="juego.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Formulario Decorado</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #e0f7fa, #fff3e0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .form-container {
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      max-height: 90vh;
+      overflow-y: auto;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #00796b;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      transition: border 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #009688;
+      outline: none;
+    }
+
+    .checkbox-radio-group {
+      display: flex;
+      gap: 20px;
+      margin: 10px 0;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    input[type="submit"],
+    input[type="reset"],
+    input[type="button"] {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    input[type="submit"] {
+      background-color: #00796b;
+      color: white;
+    }
+
+    input[type="reset"] {
+      background-color: #e53935;
+      color: white;
+    }
+
+    input[type="button"] {
+      background-color: #fbc02d;
+      color: #333;
+    }
+
+    input[type="image"] {
+      width: 100px;
+      margin-top: 10px;
+    }
+
+    output {
+      display: block;
+      margin-top: -5px;
+      margin-bottom: 10px;
+      color: #00796b;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Formulario</h2>
+
+    <form action="#" method="post">
+
+      <label for="municipio">Municipio:</label>
+      <select id="municipio" name="municipio" required>
+        <option value="">Seleccione un municipio</option>
+        <option value="Medellin">Medellín</option>
+        <option value="Sonson">Sonsón</option>
+        <option value="La Union">La Unión</option>
+        <option value="Rionegro">Rionegro</option>
+        <option value="La Ceja">La Ceja</option>
+      </select>
+
+      <label for="texto">Digite su nombre:</label>
+      <input type="text" id="texto" name="texto" required>
+
+
+      <label for="email">Correo electrónico:</label>
+      <input type="email" id="email" name="email" required>
+
+
+
+      <label for="password">Contraseña:</label>
+      <input type="password" id="password" name="password" required>
+
+
+      <label for="numero">Número:</label>
+      <input type="number" id="numero" name="numero" min="0" max="100" required>
+
+
+
+      <label for="fecha">Fecha:</label>
+      <input type="date" id="fecha" name="fecha" required>
+
+
+      <label for="color">Color:</label>
+      <input type="color" id="color" name="color">
+
+
+      <label for="rango">Rango:</label>
+      <input type="range" id="rango" name="rango" min="0" max="100" value="50" oninput="rangoValor.value = this.value">
+      <output id="rangoValor">50</output>
+
+
+      <label for="search">Buscar:</label>
+      <input type="search" id="search" name="search">
+      
+
+      <label for="archivo">Archivo:</label>
+      <input type="file" id="archivo" name="archivo">
+
+      <div class="checkbox-radio-group">
+        <label><input type="checkbox" name="terminos" required> Acepto términos</label>
+        <label><input type="radio" name="opcion" value="op1" required> Opción 1</label>
+      </div>
+
+      <label for="boton">Botón personalizado:</label>
+      <input type="button" value="Haz clic" onclick="alert('Botón presionado')">
+
+      <label for="imagen">Botón imagen:</label>
+      <input type="image" src="https://via.placeholder.com/100" alt="Enviar imagen">
+
+      <div class="button-group">
+        <input type="submit" value="Enviar">
+        <input type="reset" value="Limpiar">
+      </div>
+    </form>
+    
+  </div>
+</body>
+</html>
+
+
+

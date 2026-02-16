@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Buscar número</title>
+</head>
+<body>
+  <script>
+    let numeros = [1, 2, 3, 4];
+    let buscador = parseInt(prompt("¿Qué número desea buscar?"));
+    let encontrado = false;
+
+    for (let i = 0; i < numeros.length; i++) {
+      if (numeros[i] === buscador) {
+        encontrado = true;
+        break;
+      }
+    }
+
+    if (encontrado) {
+      document.write("El número fue encontrado");
+    } else {
+      document.write("El número no fue encontrado en el arreglo");
+    }
+  </script>
+</body>
+</html>
